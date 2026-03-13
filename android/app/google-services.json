@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "951374327797",
+    "project_id": "money-management-app-cb3b3",
+    "storage_bucket": "money-management-app-cb3b3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951374327797:android:cafd09a4e3795ec7d93abc",
+        "android_client_info": {
+          "package_name": "com.example.due_snap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzuP7Q-3BD_UU809YEu-Xc79uOaWoJJWs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:951374327797:android:82111d7c3afc2028d93abc",
+        "android_client_info": {
+          "package_name": "com.moneymanagement.money_management_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzuP7Q-3BD_UU809YEu-Xc79uOaWoJJWs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
