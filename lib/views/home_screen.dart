@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/expense_provider.dart';
 import 'expenses_tab.dart';
 import 'pending_tab.dart';
 import '../widgets/summary_table.dart';
@@ -54,7 +56,44 @@ class HomeScreen extends StatelessWidget {
             body: SafeArea(
               child: Column(
                 children: [
-                  const SummaryTable(),
+                  Consumer<ExpenseProvider>(
+                    builder: (context, provider, child) {
+                      return Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
+                            child: Align(
+                              alignment: Alignment.center,
+                              child: TextButton.icon(
+                                onPressed: () {
+                                  provider.toggleTableVisibility();
+                                },
+                                icon: Icon(
+                                  provider.isTableVisible
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  color: const Color(0xFF00C853),
+                                  size: 20,
+                                ),
+                                label: Text(
+                                  provider.isTableVisible
+                                      ? 'Hide Summary'
+                                      : 'Show Summary',
+                                  style: const TextStyle(
+                                    color: Color(0xFF00C853),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (provider.isTableVisible) const SummaryTable(),
+                        ],
+                      );
+                    },
+                  ),
                   if (!isMobile)
                     const TabBar(
                       tabs: [
@@ -92,11 +131,17 @@ class HomeScreen extends StatelessWidget {
                         unselectedItemColor: Colors.grey,
                         items: const [
                           BottomNavigationBarItem(
-                            icon: Icon(Icons.account_balance_wallet_outlined),
+                            icon: Icon(
+                              Icons.account_balance_wallet_outlined,
+                              color: Colors.white,
+                            ),
                             label: 'Expenses',
                           ),
                           BottomNavigationBarItem(
-                            icon: Icon(Icons.pending_actions_outlined),
+                            icon: Icon(
+                              Icons.pending_actions_outlined,
+                              color: Colors.white,
+                            ),
                             label: 'Pending',
                           ),
                         ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:intl/intl.dart';
 import '../providers/expense_provider.dart';
 import '../widgets/expense_card.dart';
 import '../models/expense_category.dart';
@@ -76,9 +75,14 @@ class _CategorySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sort items globally (descending date) and take only the last 10
+    final sortedItems = List<ExpenseItem>.from(category.items)
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final recentItems = sortedItems.take(10).toList();
+
     // Grouping by Month
     final Map<String, List<ExpenseItem>> monthGroups = {};
-    for (var item in category.items) {
+    for (var item in recentItems) {
       String monthKey =
           "${item.date.year}-${item.date.month.toString().padLeft(2, '0')}";
       monthGroups.putIfAbsent(monthKey, () => []).add(item);
@@ -148,26 +152,9 @@ class _CategorySection extends StatelessWidget {
           // Sort items within month by date descending
           items.sort((a, b) => b.date.compareTo(a.date));
 
-          DateTime displayDate = items.first.date;
-          String monthName = DateFormat(
-            'MMMM yyyy',
-          ).format(displayDate).toUpperCase();
-
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 8, top: 12, bottom: 8),
-                child: Text(
-                  monthName,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF00C853),
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ),
               ...items.map(
                 (item) => ExpenseCard(
                   item: item,

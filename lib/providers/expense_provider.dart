@@ -9,8 +9,16 @@ class ExpenseProvider extends ChangeNotifier {
 
   List<ExpenseCategory> get categories => _categories;
 
+  bool _isTableVisible = true;
+  bool get isTableVisible => _isTableVisible;
+
   ExpenseProvider() {
     _listenToExpenses();
+  }
+
+  void toggleTableVisibility() {
+    _isTableVisible = !_isTableVisible;
+    notifyListeners();
   }
 
   void _listenToExpenses() {
